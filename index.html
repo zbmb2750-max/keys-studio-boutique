@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keys Studio Boutique — Suits, Salwar, Sarees &amp; Designer Blouses</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Announcement -->
+  <div class="announcement-bar" data-i18n="announcement">
+    Festive Edit ’26 • Suits, Salwar Sets, Sarees &amp; Blouses starting ₹1,850 • Free Custom Fitting
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="Keys Studio Boutique Home">
+        <span class="brand-monogram">KS</span>
+        <span class="brand-text">
+          <span class="brand-name" data-i18n="brandName">Keys Studio</span>
+          <span class="brand-sub" data-i18n="brandSub">INDIAN BOUTIQUE &amp; ATELIER</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#collections" data-i18n="navCollections">Shop All</a>
+        <a href="#tailoring" data-i18n="navTailoring">Tailoring Rates</a>
+        <a href="#atelier" data-i18n="navAtelier">Our Craft</a>
+        <a href="#appointment" data-i18n="navAppointment">Book Visit</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-pill" id="langToggle" type="button" aria-label="Switch Language">
+          हिंदी
+        </button>
+        <button class="icon-pill" id="wishlistFilterBtn" type="button" aria-label="Saved Wishlist">
+          ♥ <span id="wishlistCount">0</span>
+        </button>
+        <button class="bag-btn" id="openBagBtn" type="button" aria-label="Open Shopping Bag">
+          <span data-i18n="bagLabel">Bag</span>
+          <span class="bag-count" id="bagCount">0</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle Menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Full-Bleed Luxury Hero Banner -->
+    <section class="hero-banner" id="hero">
+      <img
+        src="assets/hero-boutique.jpg"
+        alt="Keys Studio Boutique display of silk sarees, embroidered suits, and salwar sets"
+        class="hero-bg"
+      />
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <p class="eyebrow" data-i18n="heroEyebrow">KEYS STUDIO BOUTIQUE • CURATED INDIAN WEAR</p>
+        <h1 data-i18n="heroTitle">Graceful Suits, Salwars, Sarees &amp; Blouses.</h1>
+        <p class="hero-desc" data-i18n="heroDesc">
+          Handpicked Chanderi suits, Punjabi salwar sets, Banarasi silk sarees, and zardozi blouses — crafted with honest boutique pricing from ₹1,850 to ₹5,850.
+        </p>
+        <div class="hero-cta">
+          <a href="#collections" class="btn btn-gold" data-i18n="heroCtaPrimary">Explore Collection</a>
+          <a
+            href="https://wa.me/919800000000?text=Hello%20Keys%20Studio%20Boutique%2C%20I%20would%20like%20to%20enquire%20about%20your%20collection."
+            target="_blank"
+            rel="noopener"
+            class="btn btn-glass"
+            data-i18n="heroCtaSecondary"
+          >
+            Order on WhatsApp
+          </a>
+        </div>
+        <div class="hero-badges">
+          <span data-i18n="badge1">✓ ₹1,850 – ₹5,850 Price Range</span>
+          <span data-i18n="badge2">✓ Ready-to-Ship &amp; Custom Fit</span>
+          <span data-i18n="badge3">✓ Pan-India Delivery</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Storefront Catalog -->
+    <section class="section" id="collections">
+      <div class="container">
+        <div class="catalog-toolbar">
+          <div>
+            <p class="eyebrow-dark" data-i18n="colEyebrow">THE BOUTIQUE EDIT</p>
+            <h2 data-i18n="colTitle">Shop Indian Wear</h2>
+          </div>
+
+          <div class="toolbar-controls">
+            <input
+              type="search"
+              id="searchInput"
+              class="search-input"
+              placeholder="Search suit, salwar, saree, blouse..."
+              aria-label="Search outfits"
+            />
+            <select id="sortSelect" class="sort-select" aria-label="Sort products">
+              <option value="featured" data-i18n="sortFeatured">Featured</option>
+              <option value="low" data-i18n="sortLow">Price: Low to High</option>
+              <option value="high" data-i18n="sortHigh">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Outfit Categories">
+          <button class="filter-btn active" data-filter="all" data-i18n="filterAll">All</button>
+          <button class="filter-btn" data-filter="suit" data-i18n="filterSuit">Suits</button>
+          <button class="filter-btn" data-filter="salwar" data-i18n="filterSalwar">Salwar Sets</button>
+          <button class="filter-btn" data-filter="saree" data-i18n="filterSaree">Sarees</button>
+          <button class="filter-btn" data-filter="blouse" data-i18n="filterBlouse">Blouses</button>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <!-- Custom Tailoring Rates -->
+    <section class="section section-dark" id="tailoring">
+      <div class="container">
+        <div class="section-head-center">
+          <p class="eyebrow" data-i18n="tailorEyebrow">BESPOKE STITCHING &amp; FINISHING</p>
+          <h2 data-i18n="tailorTitle">Studio Tailoring Menu</h2>
+          <p class="muted-light" data-i18n="tailorSub">
+            Bring your own fabric or customize any piece from our rack with transparent boutique pricing.
+          </p>
+        </div>
+
+        <div class="rates-grid">
+          <article class="rate-card">
+            <span class="rate-tag" data-i18n="rate1Tag">Blouse Stitching</span>
+            <h3>₹1,250</h3>
+            <p data-i18n="rate1Desc">Padded or non-padded designer cut with piping, tassels &amp; custom neckline.</p>
+          </article>
+          <article class="rate-card">
+            <span class="rate-tag" data-i18n="rate2Tag">Suit &amp; Salwar Set</span>
+            <h3>₹1,650</h3>
+            <p data-i18n="rate2Desc">Custom kurta with Patiala, churidar, or straight pant + cotton lining &amp; finishing.</p>
+          </article>
+          <article class="rate-card">
+            <span class="rate-tag" data-i18n="rate3Tag">Anarkali &amp; Gown</span>
+            <h3>₹2,800</h3>
+            <p data-i18n="rate3Desc">Flared kalidar stitching with can-can option, gota edging &amp; trial fitting.</p>
+          </article>
+          <article class="rate-card">
+            <span class="rate-tag" data-i18n="rate4Tag">Saree Fall &amp; Pico</span>
+            <h3>₹550</h3>
+            <p data-i18n="rate4Desc">Precision hand-stitched fall, neat pico edging &amp; steam press ready to drape.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Atelier Process -->
+    <section class="section" id="atelier">
+      <div class="container atelier-grid">
+        <div>
+          <p class="eyebrow-dark" data-i18n="atelierEyebrow">WHY KEYS STUDIO</p>
+          <h2 data-i18n="atelierTitle">Crafted for comfort, priced with honesty.</h2>
+          <p class="muted-dark" data-i18n="atelierDesc">
+            From everyday Chanderi suits to festive Banarasi sarees and hand-worked zardozi blouses, every outfit is inspected by our master tailors before reaching your wardrobe.
+          </p>
+        </div>
+        <div class="process-list">
+          <div class="process-item">
+            <span>01</span>
+            <div>
+              <h3 data-i18n="step1Title">Curated Fabrics</h3>
+              <p data-i18n="step1Desc">Breathable Chanderi, pure Katan silk, cotton-silk &amp; velvet.</p>
+            </div>
+          </div>
+          <div class="process-item">
+            <span>02</span>
+            <div>
+              <h3 data-i18n="step2Title">Made-to-Measure Fit</h3>
+              <p data-i18n="step2Desc">Standard sizes S–XL plus complimentary custom measurements.</p>
+            </div>
+          </div>
+          <div class="process-item">
+            <span>03</span>
+            <div>
+              <h3 data-i18n="step3Title">Fast Studio Dispatch</h3>
+              <p data-i18n="step3Desc">Ready pieces ship in 48 hours; custom orders in 5–7 days.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Appointment & Custom Order -->
+    <section class="section section-tinted" id="appointment">
+      <div class="container appointment-grid">
+        <div>
+          <p class="eyebrow-dark" data-i18n="appEyebrow">BOOK A VISIT OR ORDER</p>
+          <h2 data-i18n="appTitle">Visit Keys Studio Boutique</h2>
+          <p class="muted-dark" data-i18n="appDesc">
+            Schedule a fitting, reserve your favorite saree or suit, or send your bag inquiry directly to our stylists.
+          </p>
+          <ul class="studio-meta">
+            <li><strong data-i18n="hoursLabel">Hours:</strong> <span data-i18n="hoursVal">Tue – Sun, 11:00 AM – 8:00 PM</span></li>
+            <li><strong data-i18n="phoneLabel">WhatsApp / Call:</strong> <span>+91 98000 00000</span></li>
+            <li><strong data-i18n="emailLabel">Email:</strong> <span>atelier@keysstudioboutique.com</span></li>
+          </ul>
+        </div>
+
+        <form class="appointment-form" id="appointmentForm">
+          <div class="form-row">
+            <label>
+              <span data-i18n="formName">Full Name</span>
+              <input type="text" name="name" required placeholder="Priya Verma" />
+            </label>
+            <label>
+              <span data-i18n="formPhone">Phone / WhatsApp</span>
+              <input type="tel" name="phone" required placeholder="+91 98..." />
+            </label>
+          </div>
+          <div class="form-row">
+            <label>
+              <span data-i18n="formService">Interested In</span>
+              <select name="service">
+                <option value="Suits & Salwar Sets">Suits &amp; Salwar Sets</option>
+                <option value="Banarasi & Silk Sarees">Banarasi &amp; Silk Sarees</option>
+                <option value="Designer Blouses & Stitching">Designer Blouses &amp; Stitching</option>
+              </select>
+            </label>
+            <label>
+              <span data-i18n="formDate">Preferred Date</span>
+              <input type="date" name="date" required />
+            </label>
+          </div>
+          <label>
+            <span data-i18n="formNotes">Order / Size Notes</span>
+            <textarea name="notes" rows="3" placeholder="Size preference, color, or bag items..."></textarea>
+          </label>
+          <button type="submit" class="btn btn-dark full-width" data-i18n="formSubmit">
+            Confirm Studio Request
+          </button>
+          <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>Keys Studio Boutique</strong> — Suits • Salwar Sets • Sarees • Blouses</div>
+      <p data-i18n="footerCopy">&copy; 2026 Keys Studio Boutique. Crafted with care.</p>
+    </div>
+  </footer>
+
+  <!-- Quick View Modal -->
+  <div class="modal-backdrop" id="quickViewModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModalBtn" type="button" aria-label="Close">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Shopping Bag Drawer -->
+  <aside class="bag-drawer" id="bagDrawer" aria-hidden="true">
+    <div class="bag-header">
+      <h3 data-i18n="bagTitle">Your Studio Bag</h3>
+      <button class="modal-close" id="closeBagBtn" type="button" aria-label="Close Bag">&times;</button>
+    </div>
+    <div class="bag-items" id="bagItems"></div>
+    <div class="bag-footer">
+      <div class="bag-total">
+        <span data-i18n="subtotal">Total</span>
+        <strong id="bagTotal">₹0</strong>
+      </div>
+      <button class="btn btn-gold full-width" id="whatsappOrderBtn" type="button" data-i18n="whatsappBtn">
+        Order via WhatsApp
+      </button>
+      <button class="btn btn-outline-dark full-width" id="checkoutBtn" type="button" data-i18n="checkoutBtn">
+        Send Studio Inquiry
+      </button>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
